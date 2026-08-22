@@ -1,0 +1,48 @@
+/* Estilos del Carrusel */
+        .carrusel-contenedor {
+            max-width: 100%;
+            position: relative;
+            margin: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        .carrusel-slide {
+            display: none; /* Oculta todas las imágenes por defecto */
+        }
+        .carrusel-slide img {
+            width: 100%;
+            display: block;
+        }
+        /* Botones de navegación */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            padding: 12px;
+            margin-top: -22px;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s ease;
+            border-radius: 0 3px 3px 0;
+            background-color: rgba(0,0,0,0.5); /* Fondo semitransparente */
+            user-select: none;
+        }
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+        .prev:hover, .next:hover {
+            background-color: rgba(0,0,0,0.8);
+        }
+        /* Animación suave al cambiar de foto */
+        .fade {
+            animation-name: fade;
+            animation-duration: 0.5s;
+        }
+        @keyframes fade {
+            from {opacity: .4} 
+            to {opacity: 1}
+        }

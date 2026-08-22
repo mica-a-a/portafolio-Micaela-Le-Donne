@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micaela Le Donne | Portafolio</title>
+    <style>
+        /* --- ESTILOS GENERALES Y FONDO ANIMADO FLUIDO --- */
+        html { scroll-behavior: smooth; box-sizing: border-box; }
+        *, *:before, *:after { box-sizing: inherit; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.7; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(135deg, #d1f2e0, #eef9f2, #b8ebd2, #c8e6d5, #aed9c0);
+            background-size: 400% 400%;
+            animation: moverDegradado 18s ease infinite;
+            color: #333;
+            overflow-x: hidden; /* Evita scroll horizontal indeseado en celulares */
+        }
+
+        @keyframes moverDegradado {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animar {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .animar.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- BARRA DE NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+        .nav-links { display: flex; gap: 20px; align-items: center; }
+        .nav-links a {
+            text-decoration: none; color: #555; font-weight: 500;
+            transition: color 0.3s ease; font-size: 1.05rem;
+        }
+        .nav-links a:hover { color: #5da982; }
+        .logo { font-size: 1.2rem; font-weight: bold; color: #1a2620; }
+        .btn-whatsapp-nav {
+            background-color: #25D366; color: white !important;
+            padding: 8px 16px; border-radius: 20px; font-weight: bold; transition: 0.3s;
+        }
+        .btn-whatsapp-nav:hover { background-color: #1ebc5a; transform: scale(1.05); }
+
+        /* --- SECCIONES --- */
+        section { padding: 100px 20px 60px; max-width: 1050px; margin: auto; }
+        
+        .hero {
+            text-align: center;
+            padding: 180px 20px 80px;
+            background: transparent; 
+            border-bottom: none;
+        }
+        .hero h1 { font-size: 3.5rem; margin: 0; color: #1a2620; }
+        .hero p { font-size: 1.3rem; color: #444; max-width: 650px; margin: 15px auto; }
+
+        h2 { font-size: 2.2rem; color: #2c4035; border-bottom: 3px solid #7bc69e; display: inline-block; padding-bottom: 5px; margin-bottom: 30px; }
+        section p { font-size: 1.15rem; color: #3a3a3a; }
+
+        /* --- DISEÑO SOBRE MÍ --- */
+        .sobre-mi-contenedor {
+            display: flex;
+            align-items: center;
+            gap: 40px; 
+            background: rgba(255, 255, 255, 0.75); 
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            backdrop-filter: blur(5px);
+        }
+        .sobre-mi-foto {
+            flex-shrink: 0; 
+            width: 250px;
+            height: 250px;
+            border-radius: 50%; 
+            border: 6px solid white; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+        .sobre-mi-foto:hover { transform: scale(1.05); }
+        .sobre-mi-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- HABILIDADES --- */
+        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; text-align: center; }
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.85); 
+            border: 1px solid rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;
+            font-weight: bold; font-size: 1.1rem; color: #333; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .skill-badge:hover { transform: translateY(-5px); border-color: #5da982; box-shadow: 0 8px 15px rgba(93,169,130,0.3); background: white; }
+
+        /* --- PROYECTOS --- */
+        .proyecto { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.95); 
+            padding: 2rem; margin-bottom: 3rem; 
+            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.4s ease;
+        }
+        .proyecto:hover { transform: translateY(-5px); background: white; }
+        .proyecto h3 { font-size: 1.6rem; color: #2c4035; margin-top: 0; margin-bottom: 15px; }
+        .btn-github {
+            display: inline-block; background-color: #24292e; color: white; padding: 12px 20px; 
+            text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.05rem; margin: 15px 0; transition: 0.3s ease;
+        }
+        .btn-github:hover { background-color: #1a1e22; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-2px); }
+
+        /* --- CARRUSEL Y OVERLAY --- */
+        .carrusel-contenedor { position: relative; max-width: 100%; margin-top: 20px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+        .carrusel-slide { display: none; height: 450px; text-align: center; position: relative; }
+        .carrusel-slide img { width: 100%; height: 100%; object-fit: contain; }
+        .overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 26px; font-weight: bold; opacity: 1; transition: opacity 1s ease; z-index: 2; pointer-events: none; text-align: center; padding: 0 20px;
+        }
+        .overlay.oculto { opacity: 0; }
+        .prev, .next { cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%); padding: 16px; color: white; font-weight: bold; font-size: 24px; transition: 0.3s ease; background-color: rgba(0,0,0,0.4); user-select: none; z-index: 3; }
+        .next { right: 0; border-radius: 3px 0 0 3px; }
+        .prev { left: 0; border-radius: 0 3px 3px 0; }
+        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
+        .fade { animation: fade 0.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        /* --- ADAPTABILIDAD PARA CELULARES (RESPONSIVE) --- */
+        @media (max-width: 768px) {
+            nav { padding: 12px 15px; flex-direction: column; gap: 10px; }
+            .nav-links { gap: 10px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+            
+            .hero { padding: 140px 15px 40px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+
+            section { padding: 80px 15px 40px; }
+            
+            .sobre-mi-contenedor { flex-direction: column; text-align: center; padding: 20px; gap: 20px; }
+            .sobre-mi-foto { width: 180px; height: 180px; margin: 0 auto; }
+
+            .carrusel-slide { height: 280px; } /* Achicamos la altura del carrusel en celulares para que no ocupe toda la pantalla */
+            .overlay { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Micaela Le Donne</div>
+        <div class="nav-links">
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+            <a href="https://wa.me/5492617158502?text=Hola%20Micaela,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." target="_blank" class="btn-whatsapp-nav">Contacto</a>
+        </div>
+    </nav>
+
+    <header class="hero animar">
+        <h1>¡Hola! Soy Micaela</h1>
+        <p>Técnica en Desarrollo y Estudiante de 3er año de Licenciatura en Sistemas de Información. Enfocada en la creación de soluciones eficientes, lógica backend y bases de datos.</p>
+    </header>
+
+    <section id="sobre-mi" class="animar">
+        <h2>Sobre mí</h2>
+        
+        <div class="sobre-mi-contenedor">
+            <div class="sobre-mi-foto">
+                <img src="./img/yo.jpg" alt="Foto de Micaela Le Donne">
+            </div>
+
+            <div class="sobre-mi-texto">
+                <p>Soy Técnica en Desarrollo y actualmente curso el 3er año de la Licenciatura en Sistemas de Información en la Universidad Champagnat, donde profundizo mis conocimientos en materias como Programación Distribuida y Arquitectura de Sistemas.</p>
+                <p>Me defino como una desarrolladora <strong>Full Stack con una fuerte inclinación hacia el Frontend</strong>. Disfruto muchísimo de diseñar y maquetar interfaces visuales atractivas y dinámicas para el usuario, pero también me encanta el desafío de construir la lógica y las bases de datos que las hacen funcionar por detrás. Para lograrlo, trabajo de cerca con tecnologías como <strong>HTML, CSS, JavaScript, PHP, Java, Node.js y MySQL</strong>.</p>
+                <p>Mi experiencia abarca desde el diseño de la experiencia del usuario hasta la configuración de entornos de servidor, modelado de bases de datos relacionales, manejo de APIs y control de versiones mediante Git y GitHub. Busco siempre construir soluciones tecnológicas completas que optimicen procesos y aporten valor mediante código limpio y organizado.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="habilidades" class="animar">
+        <h2>Tecnologías y Herramientas</h2>
+        <div class="skills-grid">
+            <div class="skill-badge animar">PHP</div>
+            <div class="skill-badge animar">Java</div>
+            <div class="skill-badge animar">C++</div>
+            <div class="skill-badge animar">Node.js</div>
+            <div class="skill-badge animar">JavaScript</div>
+            <div class="skill-badge animar">MySQL</div>
+            <div class="skill-badge animar">HTML & CSS</div>
+            <div class="skill-badge animar">Git & GitHub</div>
+            <div class="skill-badge animar">Postman</div>
+            <div class="skill-badge animar">XAMPP</div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="animar">
+        <h2>Mis Proyectos</h2>
+        
+        <div class="proyecto animar">
+            <h3>Sistema Administrativo - Donnevet</h3>
+            <p>Proyecto de gestión de stock; Configuración de servidor, despliegue y desarrollo de scripts para la gestión administrativa de una empresa de entregas de productos veterinarios. Incluye control de accesos y administración de base de datos para proveedores (laboratorios).</p>                
+            <p><strong>Stack:</strong> PHP, MySQL, CSS, HTML, JavaScript.</p>
+            <a href="https://github.com/mica-a-a/donnevet.git" target="_blank" class="btn-github">Ver código en GitHub</a>
+            
+            <div class="carrusel-contenedor" id="carrusel-1" data-index="0">
+                <div class="carrusel-slide fade" style="display: block;">
+                    <img src="./img/ini. ses donnevet.png" alt="Inicio del sistema Donnevet">
+                    <div class="overlay">Inicio del sistema Donnevet</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/inicio-donnevet.png" alt="Botones iniciales al sistema">
+                    <div class="overlay">Botones iniciales del sistema</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/carga-prod-donnevet.png" alt="Carga de productos">
+                    <div class="overlay">Carga de productos</div>
+                </div>
+                 <div class="carrusel-slide fade">
+                    <img src="./img/facturar-donnevet.png" alt="Facturar Donnevet">
+                    <div class="overlay">Facturacion Donnevet</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/grafico-ventas-donnevet.png" alt="Estadisticas Donnevet">
+                    <div class="overlay">Estadisticas Donnevet</div>
+                </div>
+                <a class="prev" onclick="moverSlide(-1, 'carrusel-1')">&#10094;</a>
+                <a class="next" onclick="moverSlide(1, 'carrusel-1')">&#10095;</a>
+            </div>
+        </div>
+
+        <div class="proyecto animar">
+            <h3>Sistema de Obra social - MediFlow</h3>
+            <p>Página web desarrollada para realizar pedidos para autorizaciones médicas y que las mismas sean autorizadas por la Obra Social.</p>
+            <p><strong>Stack:</strong> JSON, PHP, CSS, HTML, MySQL.</p>
+            <a href="https://github.com/mica-a-a/mediflow.git" target="_blank" class="btn-github">Ver código en GitHub</a>
+            
+            <div class="carrusel-contenedor" id="carrusel-2" data-index="0">
+                <div class="carrusel-slide fade" style="display: block;">
+                    <img src="./img/ini.ses-MediFlow.png" alt="Inicio MediFlow">
+                    <div class="overlay">Inicio MediFlow</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/vista-admin.png" alt="Vista admin">
+                    <div class="overlay">Vista admin</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/gest-usuario-MediFlow.png" alt="Gest.Usuarios">
+                    <div class="overlay">Gestion de Usuarios</div>
+                </div>
+                 <div class="carrusel-slide fade">
+                    <img src="./img/planes-MediFlow.png" alt="Gest. Planes">
+                    <div class="overlay">Gestion de Planes</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/perfil-medico.png" alt="Perfil Medico">
+                    <div class="overlay">Perfil del Medico</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/solicitud-medica.png" alt="Gestion de la solicitud medica">
+                    <div class="overlay">Gestion de solicitudes medicas</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/registro-soliciutdes.png" alt="Registro-solicitudes">
+                    <div class="overlay">Registro de solicitudes</div>
+                </div>
+                <div class="carrusel-slide fade">
+                    <img src="./img/solicitud-especifica x paciente.png" alt="Vista de solicitud por cada paciente">
+                    <div class="overlay">Vista de solicitud por cada paciente</div>
+                </div>
+                <a class="prev" onclick="moverSlide(-1, 'carrusel-2')">&#10094;</a>
+                <a class="next" onclick="moverSlide(1, 'carrusel-2')">&#10095;</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const timers = {};
+
+        function iniciarTemporizadorOverlay(slide, carruselId) {
+            let overlay = slide.querySelector('.overlay');
+            if (overlay) {
+                overlay.classList.remove('oculto');
+                if (timers[carruselId]) { clearTimeout(timers[carruselId]); }
+                timers[carruselId] = setTimeout(function() {
+                    overlay.classList.add('oculto');
+                }, 900); 
+            }
+        }
+
+        function moverSlide(n, carruselId) {
+            let carrusel = document.getElementById(carruselId);
+            let slides = carrusel.getElementsByClassName("carrusel-slide");
+            let currentIndex = parseInt(carrusel.getAttribute("data-index"));
+
+            slides[currentIndex].style.display = "none";
+            currentIndex += n;
+
+            if (currentIndex >= slides.length) { currentIndex = 0; }
+            if (currentIndex < 0) { currentIndex = slides.length - 1; }
+
+            slides[currentIndex].style.display = "block";
+            carrusel.setAttribute("data-index", currentIndex);
+
+            iniciarTemporizadorOverlay(slides[currentIndex], carruselId);
+        }
+
+        window.onload = function() {
+            let carruseles = document.querySelectorAll('.carrusel-contenedor');
+            carruseles.forEach(function(carrusel) {
+                let carruselId = carrusel.id;
+                let slideInicial = carrusel.querySelector('.carrusel-slide[style="display: block;"]');
+                if (slideInicial) {
+                    iniciarTemporizadorOverlay(slideInicial, carruselId);
+                }
+            });
+
+            document.querySelector('.hero').classList.add('visible');
+        };
+
+        const observadorScroll = new IntersectionObserver((entradas) => {
+            entradas.forEach(entrada => {
+                if (entrada.isIntersecting) {
+                    entrada.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animar').forEach(elemento => {
+            observadorScroll.observe(elemento);
+        });
+    </script>
+
+</body>
+</html>
