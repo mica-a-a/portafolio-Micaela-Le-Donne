@@ -1,48 +1,170 @@
-/* Estilos del Carrusel */
-        .carrusel-contenedor {
-            max-width: 100%;
-            position: relative;
-            margin: auto;
-            border-radius: 8px;
-            overflow: hidden;
-            border: 1px solid #ddd;
-        }
-        .carrusel-slide {
-            display: none; /* Oculta todas las imágenes por defecto */
-        }
-        .carrusel-slide img {
-            width: 100%;
-            display: block;
-        }
-        /* Botones de navegación */
-        .prev, .next {
-            cursor: pointer;
-            position: absolute;
-            top: 50%;
-            width: auto;
-            padding: 12px;
-            margin-top: -22px;
-            color: white;
-            font-weight: bold;
-            font-size: 18px;
-            transition: 0.3s ease;
-            border-radius: 0 3px 3px 0;
-            background-color: rgba(0,0,0,0.5); /* Fondo semitransparente */
-            user-select: none;
-        }
-        .next {
-            right: 0;
-            border-radius: 3px 0 0 3px;
-        }
-        .prev:hover, .next:hover {
-            background-color: rgba(0,0,0,0.8);
-        }
-        /* Animación suave al cambiar de foto */
-        .fade {
-            animation-name: fade;
-            animation-duration: 0.5s;
-        }
-        @keyframes fade {
-            from {opacity: .4} 
-            to {opacity: 1}
-        }
+:root {
+  --ink: #12251c;
+  --text: #2b3a32;
+  --muted: #55665c;
+  --paper: #f4f9f6;
+  --mint: #dff0e6;
+  --line: #cde2d5;
+  --accent: #2f7d5b;
+  --accent-dark: #1f5c42;
+  --wa: #128c4a;
+  --radius: 14px;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --sans: 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 85% -5%, #cdebdb 0%, transparent 60%),
+    radial-gradient(700px 500px at -5% 35%, #d9f0e3 0%, transparent 60%),
+    var(--paper);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+a { color: var(--accent-dark); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- Navegación ---------- */
+nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px clamp(16px, 4vw, 40px);
+  background: rgba(244, 249, 246, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.logo { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); text-decoration: none; }
+.nav-links { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 28px); }
+.nav-links a { text-decoration: none; color: var(--muted); font-weight: 500; }
+.nav-links a:hover { color: var(--accent-dark); }
+.nav-links .btn-nav {
+  background: var(--accent-dark); color: #fff; padding: 8px 18px; border-radius: 999px; font-weight: 600;
+}
+.nav-links .btn-nav:hover { background: var(--ink); color: #fff; }
+
+/* ---------- Estructura ---------- */
+main > section, .hero { max-width: 1040px; margin: 0 auto; padding: 88px 20px 24px; }
+h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.15; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 600; margin-bottom: 28px; }
+h3 { font-size: 1.6rem; font-weight: 600; }
+
+/* ---------- Hero ---------- */
+.hero { padding-top: 170px; padding-bottom: 40px; }
+.hero h1 { font-size: clamp(2.8rem, 8vw, 5.4rem); font-weight: 600; letter-spacing: -0.02em; }
+.hero .rol { font-size: 1.25rem; color: var(--accent-dark); font-weight: 600; margin: 18px 0 8px; }
+.hero .pitch { max-width: 60ch; font-size: 1.2rem; color: var(--text); margin: 0 0 30px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px; font-weight: 600;
+  text-decoration: none; border: 2px solid transparent; transition: background .2s, color .2s, border-color .2s;
+}
+.btn-primary { background: var(--accent-dark); color: #fff; }
+.btn-primary:hover { background: var(--ink); }
+.btn-wa { background: var(--wa); color: #fff; }
+.btn-wa:hover { background: #0d6e3a; }
+.btn-ghost { border-color: var(--accent-dark); color: var(--accent-dark); }
+.btn-ghost:hover { background: var(--accent-dark); color: #fff; }
+
+/* Única animación de entrada: la portada */
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero > * { animation: entrar .7s ease-out both; }
+.hero > :nth-child(2) { animation-delay: .1s; }
+.hero > :nth-child(3) { animation-delay: .2s; }
+.hero > :nth-child(4) { animation-delay: .3s; }
+
+/* ---------- Sobre mí ---------- */
+.sobre-mi { display: grid; grid-template-columns: 240px 1fr; gap: 44px; align-items: start; }
+.foto {
+  width: 240px; height: 240px; border-radius: 50%; overflow: hidden;
+  border: 6px solid #fff; box-shadow: 0 12px 30px rgba(18, 37, 28, .12);
+}
+.foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sobre-mi p { margin: 0 0 1em; max-width: 64ch; }
+
+/* ---------- Tecnologías ---------- */
+.stack-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+.stack-grupos h3 { font-size: 1.15rem; margin-bottom: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.chips li {
+  background: var(--mint); border: 1px solid var(--line); color: var(--ink);
+  padding: 6px 14px; border-radius: 999px; font-weight: 500; font-size: .98rem;
+}
+
+/* ---------- Proyectos ---------- */
+.proyecto { margin-bottom: 72px; }
+.proyecto-info { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px 40px; margin-bottom: 26px; }
+.proyecto-info h3 { grid-column: 1 / -1; }
+.proyecto-info p { margin: 0; max-width: 60ch; }
+.proyecto-meta { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.proyecto-meta h4 { margin: 0 0 6px; font-size: .95rem; color: var(--muted); font-weight: 600; }
+.btn-github { background: #24292e; color: #fff; padding: 10px 18px; font-size: .98rem; }
+.btn-github:hover { background: #000; }
+
+/* Visor de capturas */
+.visor { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px rgba(18, 37, 28, .08); }
+.visor-barra {
+  display: flex; align-items: center; gap: 14px; padding: 10px 16px;
+  background: var(--mint); border-bottom: 1px solid var(--line);
+}
+.puntos { display: flex; gap: 6px; }
+.puntos i { width: 11px; height: 11px; border-radius: 50%; background: #9cc9b0; display: block; }
+.visor-titulo { font-weight: 600; font-size: .95rem; color: var(--ink); flex: 1; min-width: 0; }
+.visor-cuenta { font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.visor-pantalla { position: relative; background: #f1f6f3; height: clamp(260px, 52vw, 520px); touch-action: pan-y; }
+.visor-pantalla > img { width: 100%; height: 100%; object-fit: contain; display: block; cursor: zoom-in; }
+.flecha {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%;
+  border: 0; background: rgba(18, 37, 28, .72); color: #fff; font-size: 1.2rem; cursor: pointer; transition: background .2s;
+}
+.flecha:hover { background: var(--ink); }
+.flecha.prev { left: 12px; }
+.flecha.next { right: 12px; }
+.miniaturas { display: flex; gap: 10px; padding: 12px; overflow-x: auto; background: #fff; border-top: 1px solid var(--line); }
+.miniaturas button {
+  flex: 0 0 auto; width: 104px; height: 66px; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer;
+  border: 2px solid transparent; background: #eef5f0; opacity: .65; transition: opacity .2s, border-color .2s;
+}
+.miniaturas button:hover { opacity: 1; }
+.miniaturas button[aria-current="true"] { opacity: 1; border-color: var(--accent); }
+.miniaturas img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Ampliación */
+dialog.zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.zoom::backdrop { background: rgba(10, 20, 15, .85); }
+dialog.zoom img { max-width: 96vw; max-height: 90vh; display: block; border-radius: 10px; background: #fff; }
+dialog.zoom button {
+  position: absolute; top: 8px; right: 8px; border: 0; border-radius: 999px; padding: 8px 16px;
+  background: #fff; color: var(--ink); font-weight: 600; cursor: pointer;
+}
+
+/* ---------- Contacto ---------- */
+.contacto { text-align: left; }
+.contacto p { max-width: 55ch; }
+footer { text-align: center; padding: 40px 20px; color: var(--muted); font-size: .95rem; }
+
+/* ---------- Celulares ---------- */
+@media (max-width: 760px) {
+  nav .logo { display: none; }
+  nav { justify-content: center; }
+  .hero { padding-top: 120px; }
+  .sobre-mi { grid-template-columns: 1fr; gap: 24px; justify-items: center; }
+  .foto { width: 180px; height: 180px; }
+  .proyecto-info { grid-template-columns: 1fr; }
+  .flecha { width: 38px; height: 38px; }
+  .miniaturas button { width: 84px; height: 54px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero > * { animation: none; }
+  * { transition: none !important; }
+}

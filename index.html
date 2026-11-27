@@ -1,357 +1,442 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Micaela Le Donne | Portafolio</title>
-    <style>
-        /* --- ESTILOS GENERALES Y FONDO ANIMADO FLUIDO --- */
-        html { scroll-behavior: smooth; box-sizing: border-box; }
-        *, *:before, *:after { box-sizing: inherit; }
-        
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            line-height: 1.7; 
-            margin: 0; 
-            padding: 0; 
-            background: linear-gradient(135deg, #d1f2e0, #eef9f2, #b8ebd2, #c8e6d5, #aed9c0);
-            background-size: 400% 400%;
-            animation: moverDegradado 18s ease infinite;
-            color: #333;
-            overflow-x: hidden; /* Evita scroll horizontal indeseado en celulares */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Micaela Le Donne | Desarrolladora Full Stack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1411; --panel:#13201b; --panel2:#182a23; --line:#27413a;
+  --mint:#7bf0b8; --mint2:#3fbf8a; --text:#e4f3ec; --mute:#8fae9f;
+  --pink:#ff9ecb; --amber:#ffd479; --sky:#8fd3ff;
+  --mono:'Fira Code','Consolas',monospace; --sans:'Outfit','Segoe UI',sans-serif;
+}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:1.1rem;line-height:1.7;overflow-x:hidden;
+  background-image:radial-gradient(circle at 15% 10%,rgba(123,240,184,.12),transparent 40%),radial-gradient(circle at 90% 60%,rgba(143,211,255,.08),transparent 40%),
+  linear-gradient(rgba(123,240,184,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(123,240,184,.04) 1px,transparent 1px);
+  background-size:auto,auto,36px 36px,36px 36px}
+a{color:inherit}
+/* emojis flotantes */
+#flotantes{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.flota{position:absolute;bottom:-60px;font-family:var(--mono);opacity:.0;animation:subir linear infinite;color:var(--mint)}
+@keyframes subir{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.35}90%{opacity:.35}100%{transform:translateY(-115vh) rotate(360deg);opacity:0}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 36px;background:rgba(12,20,17,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--mono);font-weight:700;color:var(--mint);text-decoration:none;font-size:1.05rem}
+.logo span{color:var(--mute)}
+.links{display:flex;gap:22px;align-items:center}
+.links a{text-decoration:none;color:var(--mute);font-size:1rem;position:relative;padding:2px 0;transition:color .2s}
+.links a:hover,.links a.activo{color:var(--mint)}
+.links a.activo:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--mint);border-radius:2px}
+.links .wa{background:#25D366;color:#06210f;font-weight:700;padding:7px 16px;border-radius:20px}
+.links .wa:hover{color:#06210f;transform:scale(1.06)}
+.links .wa:after{display:none}
+/* vistas */
+main{position:relative;z-index:1}
+.vista{display:none}
+.vista.activa{display:block;animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+section{max-width:1050px;margin:auto;padding:90px 22px 30px}
+h2{font-family:var(--mono);font-size:1.9rem;margin:0 0 28px;color:var(--text)}
+h2:before{content:"// ";color:var(--mint2)}
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding-top:130px}
+.hero h1{font-size:3.6rem;line-height:1.1;margin:0 0 14px}
+.hola{display:inline-block;animation:saludo 2.4s ease-in-out infinite;transform-origin:70% 70%}
+@keyframes saludo{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.rol{font-family:var(--mono);font-size:1.25rem;color:var(--mint);min-height:2em}
+.cursor{display:inline-block;width:10px;height:1.1em;background:var(--mint);vertical-align:text-bottom;margin-left:3px;animation:parpadeo 1s steps(1) infinite}
+@keyframes parpadeo{50%{opacity:0}}
+.hero p{color:var(--mute);max-width:520px}
+.botones{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.btn{font-family:var(--mono);font-size:.95rem;text-decoration:none;padding:12px 20px;border-radius:8px;border:1px solid var(--mint);color:var(--mint);cursor:pointer;background:transparent;transition:.25s}
+.btn:hover{background:var(--mint);color:#06210f;transform:translateY(-3px);box-shadow:0 8px 22px rgba(123,240,184,.25)}
+.btn.lleno{background:var(--mint);color:#06210f;font-weight:700}
+.btn.lleno:hover{background:#a6ffd3}
+/* ventana de código */
+.ventana{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:flotar 6s ease-in-out infinite}
+@keyframes flotar{50%{transform:translateY(-10px)}}
+.barra{display:flex;gap:7px;align-items:center;padding:11px 14px;background:var(--panel2);border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.8rem;color:var(--mute)}
+.barra i{width:11px;height:11px;border-radius:50%;display:block}
+.barra i:nth-child(1){background:#ff6b6b}.barra i:nth-child(2){background:var(--amber)}.barra i:nth-child(3){background:var(--mint2)}
+.barra b{margin-left:10px;font-weight:400}
+pre{margin:0;padding:18px 20px;font-family:var(--mono);font-size:.92rem;line-height:1.75;overflow-x:auto}
+pre .l{display:block;opacity:0;animation:linea .4s forwards}
+@keyframes linea{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.k{color:var(--pink)}.s{color:var(--amber)}.v{color:var(--sky)}.c{color:var(--mute)}.n{color:var(--mint)}
+/* sobre mí */
+.sobre{display:grid;grid-template-columns:250px 1fr;gap:36px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px}
+.foto{width:250px;height:250px;border-radius:50%;padding:5px;background:conic-gradient(var(--mint),var(--sky),var(--pink),var(--mint));animation:gira 8s linear infinite}
+.foto img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:5px solid var(--panel);display:block;animation:gira 8s linear infinite reverse}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sobre p{margin:0 0 14px;color:var(--mute)}
+.sobre strong{color:var(--text)}
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 10px;text-align:center;font-family:var(--mono);font-size:.95rem;cursor:default;transition:.25s}
+.skill .em{display:block;font-size:2rem;margin-bottom:4px;transition:transform .3s}
+.skill:hover{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint),0 10px 24px rgba(123,240,184,.15);transform:translateY(-4px)}
+.skill:hover .em{animation:salta .6s}
+@keyframes salta{30%{transform:translateY(-12px) scale(1.2)}60%{transform:translateY(0) rotate(-10deg)}100%{transform:none}}
+.cta{text-align:center;background:var(--panel);border:1px dashed var(--mint2);border-radius:14px;padding:40px 20px;margin:70px 0 40px}
+.cta p{font-family:var(--mono);color:var(--mute);margin:0 0 18px}
+/* proyectos */
+.titulo-pag{padding-top:130px}
+.titulo-pag p{color:var(--mute);font-family:var(--mono);font-size:.95rem;margin:-14px 0 20px}
+.proyecto{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px;margin-bottom:36px}
+.proyecto h3{margin:0 0 4px;font-size:1.6rem}
+.proyecto h3 span{margin-right:8px}
+.proyecto p{color:var(--mute);margin:8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.tag{font-family:var(--mono);font-size:.8rem;color:var(--mint);background:rgba(123,240,184,.1);border:1px solid var(--line);padding:3px 10px;border-radius:20px}
+.carrusel{position:relative;margin-top:18px;background:#0a110e;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.marco{height:430px;display:flex;align-items:center;justify-content:center}
+.marco img{width:100%;height:100%;object-fit:contain;animation:fade .5s}
+@keyframes fade{from{opacity:.2;transform:scale(.98)}to{opacity:1;transform:none}}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.85rem;color:var(--mute)}
+.pie .cap{color:var(--mint)}
+.flecha{position:absolute;top:calc(215px - 24px);width:44px;height:48px;border:0;background:rgba(12,20,17,.7);color:var(--mint);font-size:1.3rem;cursor:pointer;transition:.2s;z-index:2}
+.flecha:hover{background:var(--mint);color:#06210f}
+.flecha.ant{left:0;border-radius:0 8px 8px 0}.flecha.sig{right:0;border-radius:8px 0 0 8px}
+.puntos{display:flex;gap:6px}
+.punto{width:9px;height:9px;border-radius:50%;background:var(--line);border:0;padding:0;cursor:pointer;transition:.2s}
+.punto.on{background:var(--mint);transform:scale(1.3)}
 
-        @keyframes moverDegradado {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-bottom:36px}
+.tarjeta{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.25s;position:relative}
+.tarjeta:hover{border-color:var(--mint);transform:translateY(-6px);box-shadow:0 14px 30px rgba(123,240,184,.15)}
+.tarjeta .big{font-size:2.6rem;line-height:1;transition:transform .3s}
+.tarjeta:hover .big{animation:salta .6s}
+.tarjeta h3{margin:8px 0 0;font-size:1.3rem}
+.tarjeta p{margin:0;color:var(--mute);font-size:1rem}
+.tarjeta .ir{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:.9rem;color:var(--mint)}
+.pronto{position:absolute;top:14px;right:14px;font-family:var(--mono);font-size:.72rem;color:var(--amber);border:1px solid var(--amber);border-radius:20px;padding:2px 10px}
+.vacio{padding:60px 20px;text-align:center;font-family:var(--mono);color:var(--mute)}
+.vacio span{display:block;font-size:2.6rem;animation:flotar 3s ease-in-out infinite}
 
-        .animar {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .animar.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+.sub{font-family:var(--mono);font-size:1.15rem;margin:34px 0 8px;color:var(--text)}
+.nota{font-size:.98rem}
+.sim{background:#0a110e;border:1px solid var(--line);border-radius:12px;padding:16px}
+.sim-top{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.sim-top .btn{padding:8px 14px;font-size:.85rem}
+.sim-arq{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nodo{text-align:center;font-size:2rem;line-height:1.1;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.nodo small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--mute)}
+.nodo.ng{border-color:var(--mint2)}
+.flujo{flex:1;min-width:24px;height:2px;background:repeating-linear-gradient(90deg,var(--mint2) 0 8px,transparent 8px 16px);animation:corre 1s linear infinite;opacity:.6}
+@keyframes corre{to{background-position:16px 0}}
+.reps{display:flex;flex-direction:column;gap:8px}
+.rep{display:grid;grid-template-columns:auto 1fr auto;gap:4px 10px;align-items:center;text-align:left;font-family:var(--mono);font-size:.82rem;color:var(--text);background:var(--panel);border:1px solid var(--mint2);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:200px;transition:.2s}
+.rep span{font-size:1.5rem;grid-row:span 2}
+.rep em{font-style:normal;color:var(--mint);font-size:.72rem}
+.rep b{grid-row:span 2;font-size:1.1rem;color:var(--amber)}
+.rep.hit{background:rgba(123,240,184,.25);transform:scale(1.04)}
+.rep.caida{border-color:#ff6b6b;opacity:.55}
+.rep.caida em{color:#ff6b6b}.rep.caida span{filter:grayscale(1)}
+.term{margin-top:16px;background:#050907;border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:.78rem;height:230px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute)}
+.term .ok{color:var(--mint)}.term .w{color:var(--amber)}.term .er{color:#ff6b6b}
+.tabla{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-family:var(--mono);font-size:.85rem}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mint)}
+.lista{color:var(--mute);padding-left:20px}.lista li{margin-bottom:8px}.lista b{color:var(--text)}
+.cmd{background:#050907;border:1px solid var(--line);border-radius:8px;padding:12px 16px;font-family:var(--mono);font-size:.85rem;color:var(--mint);overflow-x:auto;white-space:pre}
+@media(max-width:800px){.sim-arq{flex-direction:column}.flujo{width:2px;height:20px;min-width:0;flex:none}.reps{width:100%}}
 
-        /* --- BARRA DE NAVEGACIÓN --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 40px;
-            z-index: 1000;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-        .nav-links { display: flex; gap: 20px; align-items: center; }
-        .nav-links a {
-            text-decoration: none; color: #555; font-weight: 500;
-            transition: color 0.3s ease; font-size: 1.05rem;
-        }
-        .nav-links a:hover { color: #5da982; }
-        .logo { font-size: 1.2rem; font-weight: bold; color: #1a2620; }
-        .btn-whatsapp-nav {
-            background-color: #25D366; color: white !important;
-            padding: 8px 16px; border-radius: 20px; font-weight: bold; transition: 0.3s;
-        }
-        .btn-whatsapp-nav:hover { background-color: #1ebc5a; transform: scale(1.05); }
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.opt .btn{padding:6px 12px;font-size:.82rem}
+.opt .btn.on{background:var(--mint);color:#06210f;font-weight:700}
+.rc{border-bottom:1px dashed var(--line);padding:12px 0}
+.rc p{margin:8px 0 0;font-size:.95rem;color:var(--text)}
+.rc small{color:var(--mute);font-size:.85rem}
+.rc input{width:70px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:6px;padding:4px 8px;font-family:var(--mono)}
+.res{margin-top:14px;border:1px solid var(--mint2);border-radius:10px;padding:14px 16px;background:rgba(123,240,184,.07);font-family:var(--mono);font-size:.88rem}
+.res div{margin:3px 0}
 
-        /* --- SECCIONES --- */
-        section { padding: 100px 20px 60px; max-width: 1050px; margin: auto; }
-        
-        .hero {
-            text-align: center;
-            padding: 180px 20px 80px;
-            background: transparent; 
-            border-bottom: none;
-        }
-        .hero h1 { font-size: 3.5rem; margin: 0; color: #1a2620; }
-        .hero p { font-size: 1.3rem; color: #444; max-width: 650px; margin: 15px auto; }
-
-        h2 { font-size: 2.2rem; color: #2c4035; border-bottom: 3px solid #7bc69e; display: inline-block; padding-bottom: 5px; margin-bottom: 30px; }
-        section p { font-size: 1.15rem; color: #3a3a3a; }
-
-        /* --- DISEÑO SOBRE MÍ --- */
-        .sobre-mi-contenedor {
-            display: flex;
-            align-items: center;
-            gap: 40px; 
-            background: rgba(255, 255, 255, 0.75); 
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.9);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
-            backdrop-filter: blur(5px);
-        }
-        .sobre-mi-foto {
-            flex-shrink: 0; 
-            width: 250px;
-            height: 250px;
-            border-radius: 50%; 
-            border: 6px solid white; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            overflow: hidden;
-            transition: transform 0.4s ease;
-        }
-        .sobre-mi-foto:hover { transform: scale(1.05); }
-        .sobre-mi-foto img { width: 100%; height: 100%; object-fit: cover; }
-
-        /* --- HABILIDADES --- */
-        .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; text-align: center; }
-        .skill-badge {
-            background: rgba(255, 255, 255, 0.85); 
-            border: 1px solid rgba(255,255,255,0.95); padding: 15px; border-radius: 8px;
-            font-weight: bold; font-size: 1.1rem; color: #333; box-shadow: 0 4px 10px rgba(0,0,0,0.03);
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
-        .skill-badge:hover { transform: translateY(-5px); border-color: #5da982; box-shadow: 0 8px 15px rgba(93,169,130,0.3); background: white; }
-
-        /* --- PROYECTOS --- */
-        .proyecto { 
-            background: rgba(255, 255, 255, 0.85); 
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.95); 
-            padding: 2rem; margin-bottom: 3rem; 
-            border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.4s ease;
-        }
-        .proyecto:hover { transform: translateY(-5px); background: white; }
-        .proyecto h3 { font-size: 1.6rem; color: #2c4035; margin-top: 0; margin-bottom: 15px; }
-        .btn-github {
-            display: inline-block; background-color: #24292e; color: white; padding: 12px 20px; 
-            text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 1.05rem; margin: 15px 0; transition: 0.3s ease;
-        }
-        .btn-github:hover { background-color: #1a1e22; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transform: translateY(-2px); }
-
-        /* --- CARRUSEL Y OVERLAY --- */
-        .carrusel-contenedor { position: relative; max-width: 100%; margin-top: 20px; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
-        .carrusel-slide { display: none; height: 450px; text-align: center; position: relative; }
-        .carrusel-slide img { width: 100%; height: 100%; object-fit: contain; }
-        .overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.7); display: flex; align-items: center; justify-content: center;
-            color: white; font-size: 26px; font-weight: bold; opacity: 1; transition: opacity 1s ease; z-index: 2; pointer-events: none; text-align: center; padding: 0 20px;
-        }
-        .overlay.oculto { opacity: 0; }
-        .prev, .next { cursor: pointer; position: absolute; top: 50%; transform: translateY(-50%); padding: 16px; color: white; font-weight: bold; font-size: 24px; transition: 0.3s ease; background-color: rgba(0,0,0,0.4); user-select: none; z-index: 3; }
-        .next { right: 0; border-radius: 3px 0 0 3px; }
-        .prev { left: 0; border-radius: 0 3px 3px 0; }
-        .prev:hover, .next:hover { background-color: rgba(0,0,0,0.8); }
-        .fade { animation: fade 0.5s; }
-        @keyframes fade { from {opacity: .4} to {opacity: 1} }
-
-        /* --- ADAPTABILIDAD PARA CELULARES (RESPONSIVE) --- */
-        @media (max-width: 768px) {
-            nav { padding: 12px 15px; flex-direction: column; gap: 10px; }
-            .nav-links { gap: 10px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
-            
-            .hero { padding: 140px 15px 40px; }
-            .hero h1 { font-size: 2.2rem; }
-            .hero p { font-size: 1.1rem; }
-
-            section { padding: 80px 15px 40px; }
-            
-            .sobre-mi-contenedor { flex-direction: column; text-align: center; padding: 20px; gap: 20px; }
-            .sobre-mi-foto { width: 180px; height: 180px; margin: 0 auto; }
-
-            .carrusel-slide { height: 280px; } /* Achicamos la altura del carrusel en celulares para que no ocupe toda la pantalla */
-            .overlay { font-size: 18px; }
-        }
-    </style>
+.grupo{font-family:var(--mono);font-size:.85rem;font-weight:400;color:var(--mint2);margin:22px 0 10px;letter-spacing:.5px;text-transform:uppercase}
+.skill img,.skill .fb{width:44px;height:44px;margin:0 auto 10px;display:block;transition:transform .3s}
+.skill .fb{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;font-weight:700;color:var(--mint)}
+.skill img.inv{filter:invert(1)}
+.skill:hover img,.skill:hover .fb{transform:translateY(-4px) scale(1.12) rotate(-4deg)}
+footer{position:relative;z-index:1;text-align:center;padding:40px 20px;font-family:var(--mono);font-size:.85rem;color:var(--mute)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+@media(max-width:800px){
+  nav{padding:10px 12px;flex-direction:column;gap:8px}
+  .links{gap:12px;flex-wrap:wrap;justify-content:center;font-size:.9rem}
+  .hero{grid-template-columns:1fr;padding-top:150px;min-height:auto}
+  .hero h1{font-size:2.5rem}
+  .sobre{grid-template-columns:1fr;text-align:center;padding:20px}
+  .foto{width:190px;height:190px;margin:auto}
+  .marco{height:260px}.flecha{top:calc(130px - 24px)}
+  .titulo-pag{padding-top:150px}
+  .pie{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}pre .l{opacity:1}}
+</style>
 </head>
 <body>
+<div id="flotantes" aria-hidden="true"></div>
 
-    <nav>
-        <div class="logo">Micaela Le Donne</div>
-        <div class="nav-links">
-            <a href="#sobre-mi">Sobre mí</a>
-            <a href="#habilidades">Habilidades</a>
-            <a href="#proyectos">Proyectos</a>
-            <a href="https://wa.me/5492617158502?text=Hola%20Micaela,%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte." target="_blank" class="btn-whatsapp-nav">Contacto</a>
-        </div>
-    </nav>
+<nav>
+  <a class="logo" href="#inicio">&lt;Micaela<span>LeDonne</span> /&gt;</a>
+  <div class="links">
+    <a href="#inicio" data-r="inicio">Inicio</a>
+    <a href="#sobre-mi" data-r="sobre-mi">Sobre mí</a>
+    <a href="#habilidades" data-r="habilidades">Habilidades</a>
+    <a href="#proyectos" data-r="proyectos">Proyectos</a>
+    <a class="wa" target="_blank" href="https://wa.me/5492617158502?text=Hola%20Micaela,%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte.">Contacto</a>
+  </div>
+</nav>
 
-    <header class="hero animar">
-        <h1>¡Hola! Soy Micaela</h1>
-        <p>Técnica en Desarrollo y Estudiante de 3er año de Licenciatura en Sistemas de Información. Enfocada en la creación de soluciones eficientes, lógica backend y bases de datos.</p>
-    </header>
+<main>
+<!-- PÁGINA INICIO -->
+<div class="vista" id="v-inicio">
+  <section class="hero" id="inicio">
+    <div>
+      <h1>¡Hola! Soy Micaela <span class="hola">👋</span></h1>
+      <div class="rol">&gt; <span id="typed"></span><span class="cursor"></span></div>
+      <p>Técnica en Desarrollo y estudiante de 4to año de Licenciatura en Sistemas de Información. Creo soluciones eficientes con lógica backend, bases de datos e interfaces que da gusto usar.</p>
+      <div class="botones">
+        <a class="btn lleno" href="#proyectos">Ver mis proyectos</a>
+        <a class="btn" href="#sobre-mi">Conocerme</a>
+      </div>
+    </div>
+    <div class="ventana">
+      <div class="barra"><i></i><i></i><i></i><b>micaela.js</b></div>
+<pre><span class="l" style="animation-delay:.3s"><span class="k">const</span> <span class="v">micaela</span> = {</span>
+<span class="l" style="animation-delay:.7s">  rol: <span class="s">"Full Stack Developer"</span>,</span>
+<span class="l" style="animation-delay:1.1s">  foco: <span class="s">"Frontend 💚 Backend"</span>,</span>
+<span class="l" style="animation-delay:1.5s">  stack: [<span class="s">"PHP"</span>, <span class="s">"Java"</span>, <span class="s">"Node"</span>, <span class="s">"MySQL"</span>],</span>
+<span class="l" style="animation-delay:1.9s">  estudia: <span class="s">"Lic. en Sistemas"</span>,</span>
+<span class="l" style="animation-delay:2.3s">  cafe: <span class="n">Infinity</span>,</span>
+<span class="l" style="animation-delay:2.7s">  disponible: <span class="n">true</span></span>
+<span class="l" style="animation-delay:3.1s">};</span>
+<span class="l c" style="animation-delay:3.5s">// listo para compilar ideas 🚀</span></pre>
+    </div>
+  </section>
 
-    <section id="sobre-mi" class="animar">
-        <h2>Sobre mí</h2>
-        
-        <div class="sobre-mi-contenedor">
-            <div class="sobre-mi-foto">
-                <img src="./img/yo.jpg" alt="Foto de Micaela Le Donne">
-            </div>
+  <section id="sobre-mi">
+    <h2>sobre_mi</h2>
+    <div class="sobre">
+      <div class="foto"><img src="./img/yo.jpg" alt="Foto de Micaela Le Donne"></div>
+      <div>
+        <p>Soy Técnica en Desarrollo y curso el 3er año de la Licenciatura en Sistemas de Información en la Universidad Champagnat, donde profundizo en Programación Distribuida y Arquitectura de Sistemas.</p>
+        <p>Soy desarrolladora <strong>Full Stack con inclinación hacia el Frontend</strong>: disfruto diseñar interfaces atractivas y dinámicas, y también construir la lógica y las bases de datos que las hacen funcionar. Trabajo con <strong>HTML, CSS, JavaScript, PHP, Java, Node.js y MySQL</strong>.</p>
+        <p>Mi experiencia va desde el diseño de la experiencia de usuario hasta la configuración de servidores, el modelado de bases de datos relacionales, el manejo de APIs y el control de versiones con Git y GitHub. Busco construir soluciones completas, con código limpio y organizado.</p>
+      </div>
+    </div>
+  </section>
 
-            <div class="sobre-mi-texto">
-                <p>Soy Técnica en Desarrollo y actualmente curso el 3er año de la Licenciatura en Sistemas de Información en la Universidad Champagnat, donde profundizo mis conocimientos en materias como Programación Distribuida y Arquitectura de Sistemas.</p>
-                <p>Me defino como una desarrolladora <strong>Full Stack con una fuerte inclinación hacia el Frontend</strong>. Disfruto muchísimo de diseñar y maquetar interfaces visuales atractivas y dinámicas para el usuario, pero también me encanta el desafío de construir la lógica y las bases de datos que las hacen funcionar por detrás. Para lograrlo, trabajo de cerca con tecnologías como <strong>HTML, CSS, JavaScript, PHP, Java, Node.js y MySQL</strong>.</p>
-                <p>Mi experiencia abarca desde el diseño de la experiencia del usuario hasta la configuración de entornos de servidor, modelado de bases de datos relacionales, manejo de APIs y control de versiones mediante Git y GitHub. Busco siempre construir soluciones tecnológicas completas que optimicen procesos y aporten valor mediante código limpio y organizado.</p>
-            </div>
-        </div>
-    </section>
+  <section id="habilidades">
+    <h2>tecnologias_y_herramientas</h2>
+    <div id="skills"></div>
+  </section>
 
-    <section id="habilidades" class="animar">
-        <h2>Tecnologías y Herramientas</h2>
-        <div class="skills-grid">
-            <div class="skill-badge animar">PHP</div>
-            <div class="skill-badge animar">Java</div>
-            <div class="skill-badge animar">C++</div>
-            <div class="skill-badge animar">Node.js</div>
-            <div class="skill-badge animar">JavaScript</div>
-            <div class="skill-badge animar">MySQL</div>
-            <div class="skill-badge animar">HTML & CSS</div>
-            <div class="skill-badge animar">Git & GitHub</div>
-            <div class="skill-badge animar">Postman</div>
-            <div class="skill-badge animar">XAMPP</div>
-        </div>
-    </section>
+  <section>
+    <div class="cta">
+      <p>$ ls ./sistemas &nbsp;→&nbsp; y la lista sigue creciendo 🚀</p>
+      <a class="btn lleno" href="#proyectos">Ir a proyectos</a>
+    </div>
+  </section>
+</div>
 
-    <section id="proyectos" class="animar">
-        <h2>Mis Proyectos</h2>
-        
-        <div class="proyecto animar">
-            <h3>Sistema Administrativo - Donnevet</h3>
-            <p>Proyecto de gestión de stock; Configuración de servidor, despliegue y desarrollo de scripts para la gestión administrativa de una empresa de entregas de productos veterinarios. Incluye control de accesos y administración de base de datos para proveedores (laboratorios).</p>                
-            <p><strong>Stack:</strong> PHP, MySQL, CSS, HTML, JavaScript.</p>
-            <a href="https://github.com/mica-a-a/donnevet.git" target="_blank" class="btn-github">Ver código en GitHub</a>
-            
-            <div class="carrusel-contenedor" id="carrusel-1" data-index="0">
-                <div class="carrusel-slide fade" style="display: block;">
-                    <img src="./img/ini. ses donnevet.png" alt="Inicio del sistema Donnevet">
-                    <div class="overlay">Inicio del sistema Donnevet</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/inicio-donnevet.png" alt="Botones iniciales al sistema">
-                    <div class="overlay">Botones iniciales del sistema</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/carga-prod-donnevet.png" alt="Carga de productos">
-                    <div class="overlay">Carga de productos</div>
-                </div>
-                 <div class="carrusel-slide fade">
-                    <img src="./img/facturar-donnevet.png" alt="Facturar Donnevet">
-                    <div class="overlay">Facturacion Donnevet</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/grafico-ventas-donnevet.png" alt="Estadisticas Donnevet">
-                    <div class="overlay">Estadisticas Donnevet</div>
-                </div>
-                <a class="prev" onclick="moverSlide(-1, 'carrusel-1')">&#10094;</a>
-                <a class="next" onclick="moverSlide(1, 'carrusel-1')">&#10095;</a>
-            </div>
-        </div>
+<!--PÁGINA PROYECTOS (menú)-->
+<div class="vista" id="v-proyectos">
+  <section class="titulo-pag">
+    <h2>mis_proyectos</h2>
+    <p>$ ls ./sistemas — elegí un sistema para ver cómo es por dentro</p>
+    <div class="menu" id="menu-proyectos"></div>
+    <a class="btn" href="#inicio">← Volver al inicio</a>
+  </section>
+</div>
 
-        <div class="proyecto animar">
-            <h3>Sistema de Obra social - MediFlow</h3>
-            <p>Página web desarrollada para realizar pedidos para autorizaciones médicas y que las mismas sean autorizadas por la Obra Social.</p>
-            <p><strong>Stack:</strong> JSON, PHP, CSS, HTML, MySQL.</p>
-            <a href="https://github.com/mica-a-a/mediflow.git" target="_blank" class="btn-github">Ver código en GitHub</a>
-            
-            <div class="carrusel-contenedor" id="carrusel-2" data-index="0">
-                <div class="carrusel-slide fade" style="display: block;">
-                    <img src="./img/ini.ses-MediFlow.png" alt="Inicio MediFlow">
-                    <div class="overlay">Inicio MediFlow</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/vista-admin.png" alt="Vista admin">
-                    <div class="overlay">Vista admin</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/gest-usuario-MediFlow.png" alt="Gest.Usuarios">
-                    <div class="overlay">Gestion de Usuarios</div>
-                </div>
-                 <div class="carrusel-slide fade">
-                    <img src="./img/planes-MediFlow.png" alt="Gest. Planes">
-                    <div class="overlay">Gestion de Planes</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/perfil-medico.png" alt="Perfil Medico">
-                    <div class="overlay">Perfil del Medico</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/solicitud-medica.png" alt="Gestion de la solicitud medica">
-                    <div class="overlay">Gestion de solicitudes medicas</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/registro-soliciutdes.png" alt="Registro-solicitudes">
-                    <div class="overlay">Registro de solicitudes</div>
-                </div>
-                <div class="carrusel-slide fade">
-                    <img src="./img/solicitud-especifica x paciente.png" alt="Vista de solicitud por cada paciente">
-                    <div class="overlay">Vista de solicitud por cada paciente</div>
-                </div>
-                <a class="prev" onclick="moverSlide(-1, 'carrusel-2')">&#10094;</a>
-                <a class="next" onclick="moverSlide(1, 'carrusel-2')">&#10095;</a>
-            </div>
-        </div>
-    </section>
+<!-- PÁGINA DE CADA PROYECTO -->
+<div class="vista" id="v-detalle">
+  <section class="titulo-pag">
+    <p><a href="#proyectos" style="color:var(--mint);text-decoration:none">← cd ../proyectos</a></p>
+    <div id="detalle"></div>
+    <a class="btn" href="#proyectos">← Todos los proyectos</a>
+  </section>
+</div>
+</main>
 
-    <script>
-        const timers = {};
+<footer>&lt;/&gt; hecho con 💚 y mucho ☕ por Micaela Le Donne</footer>
 
-        function iniciarTemporizadorOverlay(slide, carruselId) {
-            let overlay = slide.querySelector('.overlay');
-            if (overlay) {
-                overlay.classList.remove('oculto');
-                if (timers[carruselId]) { clearTimeout(timers[carruselId]); }
-                timers[carruselId] = setTimeout(function() {
-                    overlay.classList.add('oculto');
-                }, 900); 
-            }
-        }
+<script>
+/* DATOS: para agregar un proyecto, copiá un bloque */
+const proyectos = [
+  {
+    emoji:"🐾", titulo:"Sistema Administrativo - Donnevet",
+    resumen:"Stock, facturación, estadísticas y control de accesos para una empresa veterinaria.",
+    desc:"Gestión de stock, configuración de servidor, despliegue y scripts para la administración de una empresa de entregas de productos veterinarios. Incluye control de accesos y administración de base de datos de proveedores (laboratorios).",
+    stack:["PHP","MySQL","HTML","CSS","JavaScript"],
+    github:"https://github.com/mica-a-a/donnevet.git",
+    fotos:[
+      ["ini. ses donnevet.png","Inicio del sistema Donnevet"],
+      ["inicio-donnevet.png","Botones iniciales del sistema"],
+      ["carga-prod-donnevet.png","Carga de productos"],
+      ["facturar-donnevet.png","Facturación Donnevet"],
+      ["grafico-ventas-donnevet.png","Estadísticas Donnevet"]
+    ]
+  },
+  {
+    emoji:"🏥", titulo:"Sistema de Obra Social - MediFlow",
+    resumen:"Pedidos de autorizaciones médicas y su gestión por parte de la Obra Social.",
+    desc:"Página web para realizar pedidos de autorizaciones médicas que luego son autorizadas por la Obra Social.",
+    stack:["JSON","PHP","HTML","CSS","MySQL"],
+    github:"https://github.com/mica-a-a/mediflow.git",
+    fotos:[
+      ["ini.ses-MediFlow.png","Inicio MediFlow"],
+      ["vista-admin.png","Vista admin"],
+      ["gest-usuario-MediFlow.png","Gestión de usuarios"],
+      ["planes-MediFlow.png","Gestión de planes"],
+      ["perfil-medico.png","Perfil del médico"],
+      ["solicitud-medica.png","Gestión de solicitudes médicas"],
+      ["registro-soliciutdes.png","Registro de solicitudes"],
+      ["solicitud-especifica x paciente.png","Solicitud por cada paciente"]
+    ]
+  },
+  {
+    emoji:"♻️", titulo:"Mendoza Limpia - Prevención de residuos urbanos",
+    resumen:"Predice dónde se acumula la basura y guía a la cuadrilla en la calle. El sistema propone, una persona decide.",
+    desc:"MVP desarrollado para una hackatón (Fundamentos de Inteligencia Artificial, Universidad Champagnat 2026) Dos agentes de software calculan el riesgo de acumulación por zona y proponen una ruta; el Operador la aprueba, ajusta o rechaza, y la cuadrilla recorre la ciudad verificando en la calle cada reclamo vecinal: si pasó o no, por qué no pasó, si el desborde existía y cuántos contenedores levantó. Backend en Python puro (sin librerías externas), arquitectura MVC y datos en JSON.",
+    stack:["Python","JavaScript","HTML","CSS","JSON","MVC"],
+    github:"https://github.com/mica-a-a/Demo_FIA.git",
+    extra:mendozaExtra,
+    fotos:[
+      ["ML-contribuyente o personal.png","Inicio: elegir si sos contribuyente o personal"],
+      ["ML-user-reclamo o consulta.png","Contribuyente: hacer un reclamo o una consulta"],
+      ["ML-reclamo.png","Formulario de reclamo"],
+      ["ML-operador.png","Panel del Operador"],
+      ["ML-operador-vol1.png","Panel del Operador: continuación (1)"],
+      ["ML-operador-vol2 .png","Panel del Operador: continuación (2)"],
+      ["ML-cuadrilla.png","Vista de la cuadrilla"],
+      ["ML-cuadrilla-acep-recorrido.png","Cuadrilla: aceptación del recorrido"]
+    ]
+  }
+];
+const DEV="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/";
+const skills=[["Backend",[["PHP","php"],["Java","java"],["C++","cplusplus"],["Node.js","nodejs"],["Python","python"]]],["Frontend",[["JavaScript","javascript"],["HTML5","html5"],["CSS3","css3"]]],["Bases de datos",[["MySQL","mysql"]]],["Herramientas",[["Git","git"],["GitHub","github"],["Postman","postman"],["XAMPP","xampp"]]]];
 
-        function moverSlide(n, carruselId) {
-            let carrusel = document.getElementById(carruselId);
-            let slides = carrusel.getElementsByClassName("carrusel-slide");
-            let currentIndex = parseInt(carrusel.getAttribute("data-index"));
+/* Habilidades */
+document.getElementById('skills').innerHTML=skills.map(g=>`<h5 class="grupo">${g[0]}</h5><div class="skills">${g[1].map(([n,i])=>`<div class="skill"><img src="${i==='xampp'?'./img/xampp.svg':DEV+i+'/'+i+'-original.svg'}" alt="${n}" class="${i==='github'?'inv':''}" onerror="this.outerHTML='<span class=fb>${n.slice(0,2)}</span>'">${n}</div>`).join('')}</div>`).join('');
 
-            slides[currentIndex].style.display = "none";
-            currentIndex += n;
 
-            if (currentIndex >= slides.length) { currentIndex = 0; }
-            if (currentIndex < 0) { currentIndex = slides.length - 1; }
+/* Extras del proyecto Mendoza Limpia */
+function mendozaExtra(){
+  const pasos=["📝 Vecino reclama","🤖 Agentes proponen ruta","🧑‍💼 Operador decide (N1)","🚛 Despacho (N2)","📍 Cuadrilla verifica en la calle","🔁 Resultado vuelve al mapa"];
+  return `
+  <h4 class="sub">🔄 Cómo funciona</h4>
+  <div class="tags">${pasos.map((t,i)=>`<span class="tag">${t}</span>${i<5?'<span class="tag" style="border:0;background:none">→</span>':''}`).join('')}</div>
+  <p class="nota">La cuadrilla marca por cada reclamo si pasó o no. Si no pasó, el sistema le pregunta por qué (falta de tiempo, falta de espacio en el camión, acceso bloqueado, zona fuera de la ruta). Si pasó, registra si había desborde y cuántos contenedores levantó.</p>
+  <h4 class="sub">🧠 Decisiones de diseño</h4>
+  <ul class="lista">
+    <li><b>El software propone, una persona decide:</b> despachar es irreversible, así que el servidor rechaza (HTTP 409) cualquier despacho sin una ruta aprobada por un humano.</li>
+    <li><b>IA explicable, sin caja negra:</b> puntaje = histórico del turno × (1 + clima) + evento + 0,15 por reclamo validado. Las zonas sin visita suben de prioridad solas.</li>
+    <li><b>Control de abuso sin pedir cuenta:</b> los reclamos "no constatados" por la cuadrilla se asocian a IP parcial y dispositivo, y pueden bloquear a quien reclama en falso.</li>
+    <li><b>Seguridad:</b> roles con permisos validados en el servidor, contraseñas con PBKDF2 y cookie HttpOnly.</li>
+  </ul>
+  <h4 class="sub">🚀 Correrlo en tu máquina</h4>
+  <div class="cmd">git clone https://github.com/mica-a-a/Demo_FIA.git
+cd Demo_FIA/mendoza_limpia
+py server.py        # o: python server.py
+# abrir http://localhost:8000</div>`;
+}
 
-            slides[currentIndex].style.display = "block";
-            carrusel.setAttribute("data-index", currentIndex);
+/* Menú de proyectos */
+document.getElementById('menu-proyectos').innerHTML=proyectos.map((p,i)=>`
+<a class="tarjeta" href="#proyecto-${i}">
+  ${p.pronto?'<span class="pronto">🚧 en construcción</span>':''}
+  <span class="big">${p.emoji}</span>
+  <h3>${p.titulo}</h3>
+  <p>${p.resumen}</p>
+  <div class="tags">${p.stack.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <span class="ir">Ver sistema →</span>
+</a>`).join('');
 
-            iniciarTemporizadorOverlay(slides[currentIndex], carruselId);
-        }
+/* Página de un proyecto */
+function mostrarProyecto(i){
+  const p=proyectos[i];
+  document.title=p.titulo+' | Micaela Le Donne';
+  document.getElementById('detalle').innerHTML=`
+  <article class="proyecto">
+    <h3><span>${p.emoji}</span>${p.titulo}</h3>
+    <p>${p.desc}</p>
+    <div class="tags">${p.stack.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    ${p.github?`<a class="btn" target="_blank" href="${p.github}">🐙 Ver código en GitHub</a>`:''}
+    ${p.extra?p.extra():''}
+    ${p.fotos.length?`${p.extra?'<h4 class="sub">📸 Evidencias</h4>':''}<div class="carrusel" id="car">
+      <div class="marco"><img alt=""></div>
+      <button class="flecha ant" aria-label="Anterior">❮</button>
+      <button class="flecha sig" aria-label="Siguiente">❯</button>
+      <div class="pie"><span class="cap"></span><div class="puntos">${p.fotos.map((_,j)=>`<button class="punto" aria-label="Imagen ${j+1}"></button>`).join('')}</div></div>
+    </div>`:`<div class="vacio"><span>🚧</span></div>`}
+  </article>`;
+  if(p.init) p.init();
+  if(!p.fotos.length) return;
+  const c=document.getElementById('car'), img=c.querySelector('img'), cap=c.querySelector('.cap'), pts=c.querySelectorAll('.punto');
+  let idx=0;
+  const ir=n=>{
+    idx=(n+p.fotos.length)%p.fotos.length;
+    img.style.animation='none'; void img.offsetWidth; img.style.animation='';
+    img.src='./img/'+encodeURI(p.fotos[idx][0]); img.alt=p.fotos[idx][1];
+    cap.textContent=`${idx+1}/${p.fotos.length} · ${p.fotos[idx][1]}`;
+    pts.forEach((d,k)=>d.classList.toggle('on',k===idx));
+  };
+  c.querySelector('.ant').onclick=()=>ir(idx-1);
+  c.querySelector('.sig').onclick=()=>ir(idx+1);
+  pts.forEach((d,k)=>d.onclick=()=>ir(k));
+  ir(0);
+}
 
-        window.onload = function() {
-            let carruseles = document.querySelectorAll('.carrusel-contenedor');
-            carruseles.forEach(function(carrusel) {
-                let carruselId = carrusel.id;
-                let slideInicial = carrusel.querySelector('.carrusel-slide[style="display: block;"]');
-                if (slideInicial) {
-                    iniciarTemporizadorOverlay(slideInicial, carruselId);
-                }
-            });
+/* Navegación entre páginas (misma web)*/
+function ruta(){
+  const h=(location.hash||'#inicio').slice(1);
+  const m=h.match(/^proyecto-(\d+)$/);
+  const det=m&&proyectos[+m[1]];
+  const vista=det?'detalle':(h==='proyectos'||m)?'proyectos':'inicio';
+  ['inicio','proyectos','detalle'].forEach(v=>document.getElementById('v-'+v).classList.toggle('activa',v===vista));
+  if(det) mostrarProyecto(+m[1]); else document.title='Micaela Le Donne | Desarrolladora Full Stack';
+  const nav=vista==='inicio'?'inicio':'proyectos';
+  document.querySelectorAll('.links a[data-r]').forEach(a=>a.classList.toggle('activo',a.dataset.r===nav));
+  if(vista!=='inicio'||h==='inicio'){window.scrollTo(0,0);}
+  else{const el=document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60);}
+}
+addEventListener('hashchange',ruta); ruta();
 
-            document.querySelector('.hero').classList.add('visible');
-        };
+/* ---------- Texto que se escribe solo ---------- */
+const frases=["Desarrolladora Full Stack","Amante del Frontend","Backend + Bases de datos","Código limpio, ideas claras"];
+let f=0,ch=0,borrando=false;
+const typed=document.getElementById('typed');
+(function tick(){
+  const t=frases[f];
+  typed.textContent=t.slice(0,ch);
+  if(!borrando&&ch===t.length){borrando=true;return setTimeout(tick,1500);}
+  if(borrando&&ch===0){borrando=false;f=(f+1)%frases.length;}
+  ch+=borrando?-1:1;
+  setTimeout(tick,borrando?35:75);
+})();
 
-        const observadorScroll = new IntersectionObserver((entradas) => {
-            entradas.forEach(entrada => {
-                if (entrada.isIntersecting) {
-                    entrada.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.animar').forEach(elemento => {
-            observadorScroll.observe(elemento);
-        });
-    </script>
-
+/* Emojis y símbolos flotantes */
+const sim=["💻","🐛","⚡","🚀","☕","🧠","🔧","✨","🐘","🗄️","🌿","{ }","</>","[ ]","=>","&&","0101","git push"];
+const cont=document.getElementById('flotantes');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  for(let i=0;i<22;i++){
+    const e=document.createElement('span'); e.className='flota';
+    e.textContent=sim[i%sim.length];
+    e.style.left=Math.random()*96+'%';
+    e.style.fontSize=(1.2+Math.random()*1.6)+'rem';
+    e.style.animationDuration=(14+Math.random()*16)+'s';
+    e.style.animationDelay=(-Math.random()*25)+'s';
+    cont.appendChild(e);
+  }
+}
+</script>
 </body>
 </html>
